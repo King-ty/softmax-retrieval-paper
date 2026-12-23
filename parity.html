@@ -7,11 +7,11 @@
 <meta name="description" content="Four spherical minimization problems for d + 2 points. Rigidity, ordered exits and a five-point theorem.">
 <meta name="citation_title" content="Parity and ordered transitions for exponential potentials on the sphere">
 <meta name="citation_author" content="King-ty">
-<meta name="citation_publication_date" content="2026/12/23">
-<meta name="citation_pdf_url" content="https://king-ty.github.io/softmax-retrieval-paper/parity-v0.5.pdf">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/softmax-retrieval-paper/parity-v0.6.pdf">
 <meta name="citation_language" content="en">
 <link rel="canonical" href="https://king-ty.github.io/softmax-retrieval-paper/parity.html">
-<link rel="alternate" type="application/pdf" href="parity-v0.5.pdf">
+<link rel="alternate" type="application/pdf" href="parity-v0.6.pdf">
 <style>
 :root{--ink:#122e40;--green:#006a61;--rust:#b24924;--dim:#536774;--hair:#ccdad7;--page:#fafbf8;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}
@@ -106,13 +106,13 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <button id="language" type="button"><span class="en">中文</span><span class="zh">English</span></button></header>
 <main><section class="hero">
 <div>
-<div class="tag"><span class="en">Companion preprint</span><span class="zh">第二篇预印本</span> v0.5</div>
+<div class="tag"><span class="en">Companion preprint</span><span class="zh">第二篇预印本</span> v0.6</div>
 <h1 class="en">Parity and <em>ordered transitions</em> for exponential potentials on the sphere</h1>
 <h1 class="zh">球面指数势的奇偶性与<br><em>最优构型的切换顺序</em></h1>
-<div class="by"><b>King-ty</b><i>·</i><time datetime="2026-12-23">2026.12.23</time><i>·</i><span class="en">Not peer reviewed</span><span class="zh">未经同行评审</span></div>
+<div class="by"><b>King-ty</b><i>·</i><time datetime="2026-12-24">2026.12.24</time><i>·</i><span class="en">Not peer reviewed</span><span class="zh">未经同行评审</span></div>
 <p class="summary en">Place d + 2 points on the unit sphere in dimension d ≥ 3. Four ways of evaluating them give strictly different optima for odd d. For even d, the same two regular simplices start out optimal, then lose optimality in a strict order as the system cools.</p>
 <p class="summary zh">在 d 维单位球面放置 d + 2 个点，d ≥ 3。奇数维时，四种标准给出的最优值始终严格分开。偶数维时，同一对正单形在高温下同时最优，随后随降温依次失去最优性。</p>
-<div class="actions"><a class="action primary" href="parity-v0.5.pdf"><span class="en">Read preprint</span><span class="zh">英文论文</span><span>PDF ↗</span></a><a class="action" href="parity-guide-zh-v0.5.pdf">中文导读 <span>PDF ↗</span></a></div>
+<div class="actions"><a class="action primary" href="parity-v0.6.pdf"><span class="en">Read preprint</span><span class="zh">英文论文</span><span>PDF ↗</span></a><a class="action" href="parity-guide-zh-v0.6.pdf">中文导读 <span>PDF ↗</span></a></div>
 </div>
 <figure>
 <div class="bar"><div class="bit en">Theorem 2</div><div class="bit zh">定理 2</div><div class="switch" role="group" aria-label="Parity"><button type="button" id="even" aria-pressed="true"><span class="en">Even</span><span class="zh">偶数点</span></button><button type="button" id="odd" aria-pressed="false"><span class="en">Odd</span><span class="zh">奇数点</span></button></div></div>
@@ -146,16 +146,16 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <section class="block">
 <div><div class="sub">02</div><h2 class="en">Verification</h2><h2 class="zh">验证范围</h2></div>
 <div class="prose">
-<p class="en">For n ≥ 5 unit vectors and β &gt; 0, Lean proves that the points form two equal regular simplices in orthogonal subspaces, given a two-dimensional Gram kernel, positive multipliers satisfying complementary slackness and query stationarity, and explicit scalar assumptions. The proof constructs the rank-two decomposition.</p>
-<p class="en">Lean also checks selected matrix bounds and derives the endpoint order from local comparisons. Multiplier existence, partial support, deficient rank and the analytic inputs still rely on the paper. The download checks four five-point bounds using rational arithmetic. The Lean sources remain private.</p>
-<p class="zh">对 n ≥ 5 个单位向量和 β &gt; 0，假设 Gram 矩阵的核恰为二维，有正乘子满足互补松弛和查询方向的切向驻定条件，并给定标量函数的正性、切线不等式和正数开方条件。Lean 从这些前提出发构造秩二分解，推出点数为偶数，且两组点构成等大的正交正单形。</p>
-<p class="zh">Lean 还检查了部分矩阵界，以及由局部比较推出端点排序的步骤。乘子的存在性、部分支撑、缺秩情形和分析前提仍依赖纸面证明。下方下载包用有理数复核五点问题的四个界。Lean 源码保留在私有仓库。</p>
-<div class="resources"><a href="parity-checks-v0.5.zip" download><span class="en">Rational checks</span><span class="zh">有理数检查</span> ↓ ZIP</a><a href="parity.bib">BibTeX</a><a href="SHA256SUMS">SHA-256</a></div>
+<p class="en">Appendix B adds a proof of local growth using Gram errors and an alternative simplex bound for polarization. Lean verifies Theorem 1 in real coordinates. For even cardinalities, it also verifies the last two interior inclusions of Theorem 2 and coexistence at positive boundaries for the tied and polarization objectives.</p>
+<p class="en">The first inclusion, the complete endpoint ordering, the full odd chain and the five-point classification still lack complete formal proofs. Lean sources remain private. The Python download checks four scalar bounds for five points using rational arithmetic.</p>
+<p class="zh">附录 B 新增了用 Gram 偏差证明局部增长的方法，以及极化问题的单形上界证明。Lean 已验证定理 1 的实数坐标版本。偶数点时，定理 2 的后两个内点包含，以及共享与极化问题在正边界处的最优解共存也已验证。</p>
+<p class="zh">首个内点包含、完整的端点排序、奇数点完整不等式链和五点分类尚未全部形式化。Lean 源码保留在私有仓库。下载包用有理数复核五点算例的四个标量界。</p>
+<div class="resources"><a href="parity-checks-v0.6.zip" download><span class="en">Rational checks</span><span class="zh">有理数检查</span> ↓ ZIP</a><a href="parity.bib">BibTeX</a><a href="SHA256SUMS">SHA-256</a></div>
 <p class="note en">OpenAI models contributed to formulating results, derivations, internal checks, literature searches, drafting and code. This companion paper treats n = d + 2. The earlier preprint concerns a broader range of cardinalities and remains available.</p>
 <p class="note zh">OpenAI 模型参与命题构思、推导、内部检查、文献检索、写作和代码。本文研究 n = d + 2。早期预印本覆盖其他点数范围，保留原文供查阅。</p>
-<a href="./" class="en">← Earlier preprint v0.2.1</a><a href="./?lang=zh" class="zh">← 早期预印本 v0.2.1</a>
+<a href="parity-v0.5.pdf" class="en">Previous version · v0.5 PDF</a><a href="parity-v0.5.pdf" class="zh">上一版 · v0.5 PDF</a> · <a href="./" class="en">← Earlier preprint v0.2.1</a><a href="./?lang=zh" class="zh">← 早期预印本 v0.2.1</a>
 </div></section></main>
-<footer><span>King-ty &nbsp; / &nbsp; 23 Dec 2026</span><a href="https://github.com/King-ty/softmax-retrieval-paper"><span class="en">Publication files</span><span class="zh">公开材料</span> · GitHub ↗︎</a></footer>
+<footer><span>King-ty &nbsp; / &nbsp; 24 Dec 2026</span><a href="https://github.com/King-ty/softmax-retrieval-paper"><span class="en">Publication files</span><span class="zh">公开材料</span> · GitHub ↗︎</a></footer>
 </div>
 <script>
 const $ = id => document.getElementById(id);
