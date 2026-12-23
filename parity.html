@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parity and ordered transitions for exponential potentials on the sphere · King-ty</title>
+<meta name="description" content="Four spherical minimization problems for d + 2 points. Rigidity, ordered exits and a five-point theorem.">
+<meta name="citation_title" content="Parity and ordered transitions for exponential potentials on the sphere">
+<meta name="citation_author" content="King-ty">
+<meta name="citation_publication_date" content="2026/12/23">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/softmax-retrieval-paper/parity-v0.5.pdf">
+<meta name="citation_language" content="en">
+<link rel="canonical" href="https://king-ty.github.io/softmax-retrieval-paper/parity.html">
+<link rel="alternate" type="application/pdf" href="parity-v0.5.pdf">
+<style>
+:root{--ink:#122e40;--green:#006a61;--rust:#b24924;--dim:#536774;--hair:#ccdad7;--page:#fafbf8;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-rendering:optimizeLegibility}
+a,button{color:inherit}a{text-underline-offset:4px;text-decoration-color:#8ba69f}
+a:hover,button:hover{color:var(--green)}
+button{cursor:pointer;font:inherit;background:transparent;border:none}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+[lang=en] .zh,[lang=zh-CN] .en{display:none!important}
+.wrap{max-width:1190px;width:88%;margin:auto}
+header,footer,.actions,.switch,.mark,.bar,.citation,.detail{display:flex;align-items:center}
+header,footer,.bar,.citation{justify-content:space-between;gap:1rem}
+header{height:81px;border-bottom:1px solid var(--hair)}
+.mark{text-decoration:none;gap:12px;font-weight:650;letter-spacing:-.02em}
+.tag,.sub,.bit{font:600 12px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--green)}
+#language{border:1px solid var(--hair);padding:5px 13px;border-radius:22px;font-weight:550;font-size:14px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:5.8%;align-items:center;padding:60px 0 65px}
+.tag{display:inline-flex;align-items:center;gap:10px}
+.tag:before{content:"";height:7px;width:7px;background:var(--green);border-radius:50%}
+h1,h2,p,figure,h3{margin:0}
+h1{font:normal clamp(44px,5.1vw,74px)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.052em;margin:21px 0 18px;text-wrap:balance}
+h1 em{font-weight:400;color:var(--green)}
+.subtitle{font:normal clamp(19px,1.75vw,25px)/1.35 Georgia,'Times New Roman',serif;max-width:530px;color:var(--dim);text-wrap:balance}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0;color:var(--dim);font-size:14px}
+.by b{color:var(--ink)}.by i{font-style:normal;color:#7b9896}
+.summary{max-width:565px;line-height:1.65;font-size:16.5px}.zh{line-height:1.78}
+.actions{flex-wrap:wrap;gap:10px;margin-top:29px}
+.action{display:inline-flex;align-items:center;gap:20px;padding:12px 17px;font-size:15px;font-weight:600;text-decoration:none;border-radius:7px;border:1px solid #9cb5b0}
+.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#004c45;color:white}.action>span:last-child{font-size:18px;line-height:1}
+figure{min-width:0;background:#eef4f0;border:1px solid #dce7e1;border-radius:18px;padding:22px 25px 20px}
+.bit{color:var(--dim);letter-spacing:0;font-size:13px;text-transform:none;white-space:nowrap}
+.switch{gap:3px;border:1px solid #ceddd6;background:#e5ede8;padding:3px;border-radius:7px}
+.switch button{white-space:nowrap;font-size:13px;line-height:1.5;font-weight:600;padding:5px 10px;border-radius:5px}
+.switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #1a403518;color:var(--green)}
+#sphere{display:block;width:100%;height:auto;max-height:305px;margin:3px auto 1px}
+#sphere path,#sphere circle,#sphere line{vector-effect:non-scaling-stroke}
+#sphere text{font:italic 17px Georgia,serif;fill:var(--ink)}
+#sphere .ink{fill:var(--green)}#sphere .rust{fill:var(--rust)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;border-top:1px solid #c9d9d2;padding:14px 0 12px}
+.stats div:last-child{text-align:right}
+.stats span{display:block;color:var(--dim);font-size:12px;font-weight:500}
+.stats strong{font:500 clamp(17px,1.53vw,23px)/1.5 var(--mono);letter-spacing:-.05em}
+.stats div:last-child strong{color:var(--green);font-weight:650}
+figcaption{font-size:12.5px;color:var(--dim);line-height:1.48}
+section.block{border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 2.35fr;gap:6.7%;padding:41px 0 45px}
+h2{font:normal clamp(29px,3.1vw,44px)/1.14 Georgia,serif;letter-spacing:-.035em}
+h2.zh{font:600 29px/1.3 system-ui,sans-serif;letter-spacing:0}
+.sub{display:block;margin-bottom:12px}
+article+article{margin-top:23px;padding-top:22px;border-top:1px solid #dfe7e3}
+h3{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-bottom:7px}
+article p,.note{color:var(--dim)}
+.math{font:italic 1.08em Georgia,serif;white-space:nowrap}
+.detail{gap:11px;flex-wrap:wrap;padding:8px 0}.detail b{min-width:155px;font-size:14px}
+.meter{background:#e4ece8;flex:1;max-width:410px;border-radius:3px;min-width:100px;height:9px;overflow:hidden}
+.meter i{display:block;background:var(--green);height:100%}.meter i.gold{background:var(--rust)}
+.range{margin-top:15px}.range small{font:14px var(--mono)}
+.resources{display:flex;gap:12px 24px;flex-wrap:wrap;margin:18px 0}
+.resources a,.link{color:var(--green);font-weight:600}
+pre{background:#edf2ef;color:#224047;padding:16px 20px;font:14px/1.75 var(--mono);border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
+details{font-size:14px;color:var(--dim);margin-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+details p{margin-top:10px}
+.citation{align-items:flex-start;font-size:15px;margin-bottom:15px}
+.note{font-size:14px;line-height:1.6}
+footer{border-top:1px solid var(--hair);padding:26px 0 36px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+@media(max-width:1000px){.wrap{width:91%}.hero{gap:4%;padding:43px 0;grid-template-columns:1.17fr 1fr}figure{padding:17px 15px}.bit{font-size:11px}.bar{gap:6px}.switch button{padding:4px 8px}.action{padding:11px 13px;gap:10px}}
+@media(max-width:800px){.wrap{width:89%;max-width:610px}header{height:68px}.hero,section.block{display:block;padding:33px 0}h1{font-size:clamp(40px,8vw,57px)}.by{margin:20px 0}.summary{font-size:16px}.actions{margin:21px 0 32px}figure{padding:16px 19px}.stats strong{font-size:19px}h2,h2.zh{margin-bottom:22px;font-size:30px}.sub{margin-bottom:6px}.detail{gap:8px}.detail b{min-width:122px}.bar{gap:4px}.meter{min-width:50px}}
+@media(max-width:400px){.wrap{width:91%}figure{padding:14px 12px}.stats strong{font-size:17px}.stats span{font-size:11px}.switch button{padding:4px 7px}.mark{gap:8px;font-size:15px}.detail b{min-width:112px;font-size:13px}.range small{font-size:12px}.action{padding:10px 11px;font-size:14px}h1{font-size:39px}}
+@media(max-width:465px),(min-width:801px) and (max-width:935px){.bar,.citation,footer{flex-wrap:wrap}.bar{row-gap:9px}}
+
+h1.en{font-size:clamp(38px,4.1vw,61px);line-height:1.07}
+h1.zh{font:650 clamp(24px,3.38vw,50px)/1.31 system-ui,sans-serif;letter-spacing:-.035em}
+.subhead{margin:23px 0 12px;color:var(--dim);font-size:15px}
+.band{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 6px 12px 0;border-top:1px solid var(--hair);font-size:14px;flex-wrap:wrap}
+.band b,.oddresult{font:normal clamp(18px,1.6vw,23px)/1.35 Georgia,serif}
+.active{color:var(--green)}.active b{font-weight:bold}
+.oddresult{margin:30px 0;font-size:clamp(24px,2.3vw,35px);color:var(--green)}
+#explain{min-height:328px}.prose p{margin:0 0 18px}.note{color:var(--dim)}
+.resources{margin:22px 0}.resources a{display:inline-block;margin-right:10px}
+figcaption{padding-top:14px;border-top:1px solid var(--hair)}
+@media(max-width:440px){#explain{min-height:292px}.band{gap:3px;font-size:12px}.band b{font-size:16px}.action{font-size:14px}.mark{font-size:14px;gap:6px}}
+</style>
+<script>
+function chooseLang(want){document.documentElement.lang=want?'zh-CN':'en'}
+const pref=new URLSearchParams(location.search).get('lang');
+chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
+</script>
+</head>
+<body>
+<div class="wrap">
+<header><a class="mark" href="./"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#006a61" stroke-width="1.4"/><ellipse cx="18" cy="19" rx="15" ry="5" fill="none" stroke="#006a61" stroke-width="1.3" transform="rotate(-25 18 19)"/><circle cx="31" cy="12" r="3.4" fill="#b24924"/><circle cx="5" cy="26" r="3.1" fill="#006a61"/></svg>Softmax Retrieval</a>
+<button id="language" type="button"><span class="en">中文</span><span class="zh">English</span></button></header>
+<main><section class="hero">
+<div>
+<div class="tag"><span class="en">Companion preprint</span><span class="zh">第二篇预印本</span> v0.5</div>
+<h1 class="en">Parity and <em>ordered transitions</em> for exponential potentials on the sphere</h1>
+<h1 class="zh">球面指数势的奇偶性与<br><em>最优构型的切换顺序</em></h1>
+<div class="by"><b>King-ty</b><i>·</i><time datetime="2026-12-23">2026.12.23</time><i>·</i><span class="en">Not peer reviewed</span><span class="zh">未经同行评审</span></div>
+<p class="summary en">Place d + 2 points on the unit sphere in dimension d ≥ 3. Four ways of evaluating them give strictly different optima for odd d. For even d, the same two regular simplices start out optimal, then lose optimality in a strict order as the system cools.</p>
+<p class="summary zh">在 d 维单位球面放置 d + 2 个点，d ≥ 3。奇数维时，四种标准给出的最优值始终严格分开。偶数维时，同一对正单形在高温下同时最优，随后随降温依次失去最优性。</p>
+<div class="actions"><a class="action primary" href="parity-v0.5.pdf"><span class="en">Read preprint</span><span class="zh">英文论文</span><span>PDF ↗</span></a><a class="action" href="parity-guide-zh-v0.5.pdf">中文导读 <span>PDF ↗</span></a></div>
+</div>
+<figure>
+<div class="bar"><div class="bit en">Theorem 2</div><div class="bit zh">定理 2</div><div class="switch" role="group" aria-label="Parity"><button type="button" id="even" aria-pressed="true"><span class="en">Even</span><span class="zh">偶数点</span></button><button type="button" id="odd" aria-pressed="false"><span class="en">Odd</span><span class="zh">奇数点</span></button></div></div>
+<div id="explain" aria-live="polite">
+<div class="enum">
+<div class="en subhead">Just past each first exit</div><div class="zh subhead">刚越过各自首次失优边界时</div>
+<div class="band"><span class="en">Average</span><span class="zh">平均能量</span><b>E &lt; F = T = P = C</b></div>
+<div class="band active"><span class="en">Free</span><span class="zh">独立查询</span><b>E &lt; F &lt; T = P = C</b></div>
+<div class="band"><span class="en">Tied</span><span class="zh">共享查询</span><b>E &lt; F &lt; T &lt; P = C</b></div>
+<div class="band"><span class="en">Full sphere</span><span class="zh">球面极化</span><b>E &lt; F &lt; T &lt; P &lt; C</b></div>
+<figcaption class="en">C is the value of the balanced pair. Each row describes a short interval after that first exit. The widths and any later reentry remain open.</figcaption>
+<figcaption class="zh">C 为等大正交正单形对的值。每行只描述相应首个边界右侧的一个小区间。尚未确定区间宽度及后续是否重新最优。</figcaption>
+</div>
+<div class="onum" hidden>
+<div class="subhead en">Every positive inverse temperature</div><div class="subhead zh">任意正逆温度</div>
+<div class="oddresult">E &lt; F &lt; T &lt; P</div>
+<p class="en">For five points in three dimensions the tied optimum is a square pyramid for β ≥ 2. At β = 2, free queries improve the best minimum hit probability by more than 0.202 percentage points.</p>
+<p class="zh">三维五点在 β ≥ 2 时，共享最优构型是正方锥。在 β = 2 时，允许独立查询使最佳最低命中率提高超过 0.202 个百分点。</p>
+</div>
+</div>
+</figure>
+</section>
+<section class="block">
+<div><div class="sub">01</div><h2 class="en">Four objectives</h2><h2 class="zh">四个目标</h2></div>
+<div class="prose">
+<p class="en"><strong>E</strong> minimizes the average scaled error odds. <strong>F</strong> minimizes the largest row with independent queries and keys. <strong>T</strong> imposes equality of each query and its key. <strong>P</strong> minimizes the maximum potential anywhere on the sphere after subtracting the self-term exp(β).</p>
+<p class="zh"><strong>E</strong> 最小化各行缩放错误赔率的平均值。<strong>F</strong> 允许查询与键独立变化，保护最差的一行。<strong>T</strong> 同样优化最差行，但要求每个查询等于自己的目标键。<strong>P</strong> 最小化整个球面上的最大势，并扣去自身项 exp(β)。</p>
+<p class="en">For six points in four dimensions, take one equilateral triangle in each of two orthogonal planes. All four objectives equal 3 + 2 exp(−β/2) at the optimum for 0 &lt; β ≤ 0.6. The first three exits occur before β = 18. Neither bound claims the exact transition.</p>
+<p class="zh">以四维六点为例，在两个正交平面内各放一个以原点为中心的正三角形。当 0 &lt; β ≤ 0.6 时，四种标准的最优值都是 3 + 2 exp(−β/2)。前三个首次失优边界都小于 18。这两个数只给出范围。</p>
+</div></section>
+<section class="block">
+<div><div class="sub">02</div><h2 class="en">Verification</h2><h2 class="zh">验证范围</h2></div>
+<div class="prose">
+<p class="en">For n ≥ 5 unit vectors and β &gt; 0, Lean proves that the points form two equal regular simplices in orthogonal subspaces, given a two-dimensional Gram kernel, positive multipliers satisfying complementary slackness and query stationarity, and explicit scalar assumptions. The proof constructs the rank-two decomposition.</p>
+<p class="en">Lean also checks selected matrix bounds and derives the endpoint order from local comparisons. Multiplier existence, partial support, deficient rank and the analytic inputs still rely on the paper. The download checks four five-point bounds using rational arithmetic. The Lean sources remain private.</p>
+<p class="zh">对 n ≥ 5 个单位向量和 β &gt; 0，假设 Gram 矩阵的核恰为二维，有正乘子满足互补松弛和查询方向的切向驻定条件，并给定标量函数的正性、切线不等式和正数开方条件。Lean 从这些前提出发构造秩二分解，推出点数为偶数，且两组点构成等大的正交正单形。</p>
+<p class="zh">Lean 还检查了部分矩阵界，以及由局部比较推出端点排序的步骤。乘子的存在性、部分支撑、缺秩情形和分析前提仍依赖纸面证明。下方下载包用有理数复核五点问题的四个界。Lean 源码保留在私有仓库。</p>
+<div class="resources"><a href="parity-checks-v0.5.zip" download><span class="en">Rational checks</span><span class="zh">有理数检查</span> ↓ ZIP</a><a href="parity.bib">BibTeX</a><a href="SHA256SUMS">SHA-256</a></div>
+<p class="note en">OpenAI models contributed to formulating results, derivations, internal checks, literature searches, drafting and code. This companion paper treats n = d + 2. The earlier preprint concerns a broader range of cardinalities and remains available.</p>
+<p class="note zh">OpenAI 模型参与命题构思、推导、内部检查、文献检索、写作和代码。本文研究 n = d + 2。早期预印本覆盖其他点数范围，保留原文供查阅。</p>
+<a href="./" class="en">← Earlier preprint v0.2.1</a><a href="./?lang=zh" class="zh">← 早期预印本 v0.2.1</a>
+</div></section></main>
+<footer><span>King-ty &nbsp; / &nbsp; 23 Dec 2026</span><a href="https://github.com/King-ty/softmax-retrieval-paper"><span class="en">Publication files</span><span class="zh">公开材料</span> · GitHub ↗︎</a></footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+$('language').onclick = () => {
+  const zh=document.documentElement.lang!=='zh-CN';
+  chooseLang(zh);
+  const url=new URL(location.href);
+  url.searchParams.set('lang',zh?'zh':'en');
+  history.replaceState(null,'',url);
+};
+
+function setParity(even){
+  $('even').setAttribute('aria-pressed', String(even));
+  $('odd').setAttribute('aria-pressed', String(!even));
+  document.querySelector('.enum').hidden=!even;
+  document.querySelector('.onum').hidden=even;
+}
+$('even').onclick=()=>setParity(true);
+$('odd').onclick=()=>setParity(false);
+</script></body></html>
