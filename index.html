@@ -81,6 +81,9 @@ footer{border-top:1px solid var(--hair);padding:26px 0 36px;color:var(--dim);fon
 @media(max-width:800px){.wrap{width:89%;max-width:610px}header{height:68px}.hero,section.block{display:block;padding:33px 0}h1{font-size:clamp(40px,8vw,57px)}.by{margin:20px 0}.summary{font-size:16px}.actions{margin:21px 0 32px}figure{padding:16px 19px}.stats strong{font-size:19px}h2,h2.zh{margin-bottom:22px;font-size:30px}.sub{margin-bottom:6px}.detail{gap:8px}.detail b{min-width:122px}.bar{gap:4px}.meter{min-width:50px}}
 @media(max-width:400px){.wrap{width:91%}figure{padding:14px 12px}.stats strong{font-size:17px}.stats span{font-size:11px}.switch button{padding:4px 7px}.mark{gap:8px;font-size:15px}.detail b{min-width:112px;font-size:13px}.range small{font-size:12px}.action{padding:10px 11px;font-size:14px}h1{font-size:39px}}
 @media(max-width:465px),(min-width:801px) and (max-width:935px){.bar,.citation,footer{flex-wrap:wrap}.bar{row-gap:9px}}
+.latest,.latest>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.latest{padding:17px 0 18px;border-bottom:1px solid var(--hair);justify-content:space-between;gap:9px}
+.latest .downloads{font-size:14px}.latest .downloads a{white-space:nowrap}
 </style>
 <script>
 function chooseLang(want){document.documentElement.lang=want?'zh-CN':'en'}
@@ -93,11 +96,15 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <header><a class="mark" href="./"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#006a61" stroke-width="1.4"/><ellipse cx="18" cy="19" rx="15" ry="5" fill="none" stroke="#006a61" stroke-width="1.3" transform="rotate(-25 18 19)"/><circle cx="31" cy="12" r="3.4" fill="#b24924"/><circle cx="5" cy="26" r="3.1" fill="#006a61"/></svg>Softmax Retrieval</a>
 <button id="language" type="button"><span class="en">中文</span><span class="zh">English</span></button></header>
 <main>
-<div style="padding:18px 0 20px;display:flex;gap:12px 19px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid #ccdcd8">
-<span class="tag">v0.7</span>
-<a class="en" href="parity.html" style="font-weight:600;color:#006a61">Second preprint · Parity and ordered transitions for exponential potentials on the sphere ↗</a>
-<a class="zh" href="parity.html?lang=zh" style="font-weight:600;color:#006a61">第二篇预印本 · 球面指数势的奇偶性和切换顺序 ↗</a>
-<a style="font-size:14px" href="parity-v0.7.pdf">PDF ↗</a></div>
+<aside class="latest">
+<div><span class="tag"><span class="en">Latest preprint</span><span class="zh">最新预印本</span> v0.8</span>
+<a class="en link" href="parity.html?lang=en">Two Exact Optimality Thresholds for Six Points on the Three-Sphere <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="zh link" href="parity.html?lang=zh">三维球面 S³ 上六点构型的两个精确阈值 <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="downloads">
+<a href="parity-v0.8.pdf"><span class="en">Paper</span><span class="zh">英文论文</span> <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="parity-lean-v0.8.zip" download><span class="en">Lean proofs</span><span class="zh">Lean 验证包</span> ↓</a>
+<a href="parity-v0.7.pdf"><span class="en">Archive</span><span class="zh">旧版</span> v0.7</a></div>
+</aside>
 <section class="hero">
 <div>
 <div class="tag"><span class="en">Preprint</span><span class="zh">预印本</span> v0.2.1</div>
@@ -107,8 +114,8 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <p class="summary en">Should each query equal the key it needs to retrieve? For unit vectors, tying is optimal for the sum of error odds at every temperature. Independent queries can improve the least reliable retrieval.</p>
 <p class="summary zh">查询向量应该和它要检索的键相同吗？在单位球面上，最小化错误赔率总和时，所有最优解都满足 <span style="white-space:nowrap">Q = K</span>。若关注表现最差的那一行，独立选择查询与键有时更好。</p>
 <div class="actions">
-<a class="action primary" href="softmax-retrieval-v0.2.1.pdf"><span class="en">Read paper</span><span class="zh">英文论文</span><span>PDF ↗︎</span></a>
-<a class="action" href="softmax-guide-zh-v0.2.1.pdf" lang="zh-Hans">中文导读 <span>PDF ↗︎</span></a>
+<a class="action primary" href="softmax-retrieval-v0.2.1.pdf"><span class="en">Read paper</span><span class="zh">英文论文</span><span>PDF <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="action" href="softmax-guide-zh-v0.2.1.pdf" lang="zh-Hans">中文导读 <span>PDF <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </div>
 </div>
 <figure>
@@ -126,8 +133,8 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <div><span class="en">Query height</span><span class="zh">查询高度</span><strong id="v">0.19007</strong></div>
 <div><span class="en">Worst success</span><span class="zh">最低命中率</span><strong id="p">95.3031%</strong></div>
 </div>
-<figcaption class="en">Switch designs to compare the five-point example in §8. These values optimize the two-height family. Global optimality at β = 4 is open.</figcaption>
-<figcaption class="zh">切换两种设计，比较第 8 节的五点算例。数值取自双高度族内的优化。β = 4 时的全局最优性尚未证明。</figcaption>
+<figcaption class="en">Switch designs to compare the five-point example in §8. These values optimize the two-height family. The companion paper proves global optimality for the tied case at β = 4. The independent case remains open.</figcaption>
+<figcaption class="zh">切换两种设计，比较第 8 节的五点算例。数值取自双高度族内的优化。第二篇预印本证明了 β = 4 时共享构型的全局最优性，独立查询的情形仍待解决。</figcaption>
 </figure>
 </section>
 <section class="block">
@@ -151,8 +158,8 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <div class="detail"><b class="en">Independent</b><b class="zh">自由双高度族</b><div class="meter"><i style="width:75%"></i></div><small>0 &lt; β ≤ 0.75</small></div>
 <div class="detail"><b class="en">Tied</b><b class="zh">共享双高度族</b><div class="meter"><i class="gold" style="width:93%"></i></div><small>0 &lt; β ≤ 0.93</small></div>
 </div>
-<p class="note en">The bars show certified ranges on a scale from 0 to 1. The exact global thresholds remain open.</p>
-<p class="note zh">横轴是从 0 到 1 的逆温度。彩色段是已证明的范围，精确的全局临界点仍未知。</p>
+<p class="note en">The bars show certified ranges on a scale from 0 to 1. The exact global thresholds for seven points remain open.</p>
+<p class="note zh">横轴是从 0 到 1 的逆温度。彩色段是已证明的范围，七点问题的精确全局临界点仍未知。</p>
 </article>
 </div>
 </section>
@@ -162,7 +169,7 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <p class="en">Three Python scripts check the arithmetic for Proposition 3, a separate witness at β = ½ and all 680 closed intervals in Appendix A. The geometric reductions and analytic bounds are in the paper.</p>
 <p class="zh">三份 Python 脚本分别核对命题 3 的系数、β = ½ 时的独立证书，以及附录 A 的 680 个闭区间。几何化简和解析不等式的推导见论文。</p>
 <div class="resources"><a href="softmax-checks-v0.2.1.zip" download><span class="en">Download checks</span><span class="zh">下载验证脚本</span> ↓ ZIP</a>
-<a href="https://github.com/King-ty/softmax-retrieval-paper/tree/v0.2.1/checks"><span class="en">View code</span><span class="zh">阅读代码</span> ↗︎</a><a href="SHA256SUMS" download>SHA-256</a></div>
+<a href="https://github.com/King-ty/softmax-retrieval-paper/tree/v0.2.1/checks"><span class="en">View code</span><span class="zh">阅读代码</span> <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="SHA256SUMS" download>SHA-256</a></div>
 <details><summary><span class="en">Run locally with Python 3.10+</span><span class="zh">使用 Python 3.10+ 在本地复核</span></summary>
 <p class="en">Unzip the download, enter the extracted directory and run the following commands. Only the Python standard library is needed. Keep assertions enabled.</p><p class="zh">解压并进入脚本所在目录，使用以下命令。仅依赖标准库，请保留断言。</p>
 <pre>python3 hot.py
@@ -172,11 +179,11 @@ python3 extend.py</pre></details>
 <section class="block" id="cite">
 <div><span class="sub">03 / Citation</span><h2 class="en">Cite this version</h2><h2 class="zh">引用本版本</h2></div>
 <div><div class="citation"><p>King-ty (2026). <i>When Should Queries and Keys Be Tied? Optimal Softmax Retrieval under Total and Worst-Row Odds.</i> Preprint v0.2.1.</p><a class="link" href="citation.bib" download>BibTeX&nbsp;↓</a></div>
-<p class="note en">King-ty directed the research. OpenAI models assisted with proof development, review, calculations and writing. The preprint has not been peer reviewed. Lean checks cover 24 intermediate results. The full theorems remain paper proofs. The development repository, complete experiments and Lean sources are private.</p>
-<p class="note zh">King-ty 主导研究，OpenAI 模型参与推导、检查、计算和写作。预印本尚未经过同行评审。Lean 已检查 24 条中间命题，主定理仍为纸面证明。研究仓库、完整实验和 Lean 源码保留为私有材料。</p></div>
+<p class="note en">King-ty directed the research. OpenAI models assisted with proof development, review, calculations and writing. The preprint has not been peer reviewed. Lean checks cover 24 intermediate results. The full theorems remain paper proofs. The development repository, complete experiments and Lean sources for this earlier preprint remain private.</p>
+<p class="note zh">King-ty 主导研究，OpenAI 模型参与推导、检查、计算和写作。预印本尚未经过同行评审。Lean 已检查 24 条中间命题，主定理仍为纸面证明。研究仓库、完整实验和本篇早期预印本的 Lean 源码仍为私有材料。</p></div>
 </section>
 </main>
-<footer><span>King-ty &nbsp; / &nbsp; 23 Dec 2026</span><a href="https://github.com/King-ty/softmax-retrieval-paper"><span class="en">Publication files</span><span class="zh">公开材料</span> · GitHub ↗︎</a></footer>
+<footer><span>King-ty &nbsp; / &nbsp; 23 Dec 2026</span><a href="https://github.com/King-ty/softmax-retrieval-paper"><span class="en">Publication files</span><span class="zh">公开材料</span> · GitHub <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></footer>
 </div>
 <script>
 const $ = id => document.getElementById(id);

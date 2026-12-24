@@ -1,20 +1,36 @@
 # Spherical potentials and softmax retrieval
 
-Two related preprints by King-ty. Both are unrefereed. The second treats a specific cardinality and keeps the earlier paper available at its original URLs.
+Two preprints by King-ty. Neither has been peer reviewed. [Release checksums](SHA256SUMS)
 
-## Parity and ordered transitions for exponential potentials on the sphere
+## Two Exact Optimality Thresholds for Six Points on the Three-Sphere
 
-**v0.7 · 24 December 2026**
+**v0.8 · 24 December 2026** · [Interactive overview](https://king-ty.github.io/softmax-retrieval-paper/parity.html?lang=en) · [中文介绍](https://king-ty.github.io/softmax-retrieval-paper/parity.html?lang=zh)
 
-[Companion page](https://king-ty.github.io/softmax-retrieval-paper/parity.html) · [English preprint](parity-v0.7.pdf) · [中文导读](parity-guide-zh-v0.7.pdf) · [Rational checks](parity-checks-v0.7.zip) · [BibTeX](parity.bib)
+[English preprint](parity-v0.8.pdf) · [中文导读](parity-guide-zh-v0.8.pdf) · [Lean proofs](parity-lean-v0.8.zip) · [Rational checks](parity-checks-v0.8.zip) · [BibTeX](parity.bib)
 
-We compare average energy, free and tied worst-row odds, and Gaussian min–max polarization for d + 2 points in dimension d ≥ 3. Odd dimensions give strict inequalities. In even dimensions the first and last optimality boundaries of the balanced simplex pair are each strictly ordered. A single transition per objective remains unproved.
+Place two centered equilateral triangles in orthogonal planes in four dimensions. As inverse temperature β increases, this configuration stops minimizing the average exponential interaction well before it stops minimizing the largest row. For each objective the triangles are the unique optimum before the endpoint, share the optimum with exactly one other configuration at the endpoint, and never regain optimality afterwards. We count configurations up to orthogonal transformations and relabeling.
 
-OpenAI models contributed to theorem formulation, mathematical derivations, searches, proof checks, code and writing. Appendix B gives alternative proofs for independent queries and for both temperature bounds. Lean verifies Theorem 1 and the ordering statements of Theorem 2 in real coordinates. The checks include the odd chain, the common initial interval, boundedness, all three interior inclusions, both strict endpoint orders and coexistence on the tied and polarization boundaries. The additional finiteness argument, the explicit low-temperature separation threshold and the five-point classification remain paper proofs. Lean sources remain private. The Python download checks four scalar bounds for five points using rational arithmetic.
+| Objective | When the triangles minimize | Certified endpoint bounds | Other minimizer at the endpoint |
+| --- | --- | --- | --- |
+| Average energy E | 0 < β ≤ γ | 2.134923253724 < γ < 2.134923253725 | Two antipodal points and an orthogonal regular tetrahedron |
+| Tied worst row T | 0 < β ≤ τ | 15.090318597249 < τ < 15.090318597250 | Three pairs at two heights, two of them sharing a midpoint |
 
-附录 B 新增独立查询局部增长、高温区间和低温有界性的替代证明。Lean 已验证实数坐标下的定理 1 与定理 2 的排序结论，覆盖奇数点严格比较、偶数点共同起始区间与有界性、三条内点包含、两组端点严格排序，以及共享和极化问题在正边界的最优解共存。最优集只有有限多个分支的推论、显式低温分离界和五点分类仍靠纸笔证明。Lean 源码保留在私有仓库。下载包用有理数复核五点算例的四个标量界。
+The paper leaves the minimizers beyond each endpoint unclassified. For d + 2 points in dimension d ≥ 3 it also compares the average, the free and tied worst rows, and full-sphere polarization. Exact thresholds for the free worst row and polarization remain open for six points.
 
-[Previous PDF](parity-v0.6.pdf) · [Archived v0.6](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.6) · [Archived v0.5](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.5)
+### Verification
+
+- [Lean package](parity-lean-v0.8.zip) — The two six-point theorems and their dependencies include the general rigidity and ordering results in TheoremOne.lean and TheoremTwo.lean. The six-point proofs cover the precise thresholds and all equality cases through the endpoints.
+- [Python archive](parity-checks-v0.8.zip) — Rational checks and data for the six-point certificates, plus the four scalar bounds for the five-point example.
+
+Unzip either archive and follow its README.md. The paper identifies results proved only on paper, including the five-point classification. The development repository remains private.
+
+**AI disclosure.** OpenAI models contributed to theorem formulation, mathematical derivations, proof searches, literature searches, code, formal verification, internal checks and writing.
+
+**中文摘要。** 在四维空间的单位球面 S³ 上，正交双三角形最小化平均能量 E 的逆温度区间恰为 (0, γ]，最小化共享查询最坏行 T 的区间恰为 (0, τ]。各自端点前唯一最优，端点处分别与两极加正四面体、三组配对构型并列最优。越过相应端点后双三角形不再最优。更低温下的全部最优解尚未分类。公开 Lean 包覆盖两条六点定理及其依赖的一般结论。Python 包包括六点证书复核与五点算例的四个标量界。
+
+**Earlier versions** · Parity and ordered transitions for exponential potentials on the sphere
+
+[v0.7 PDF](parity-v0.7.pdf) · [Archived v0.7](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.7) · [v0.6 PDF](parity-v0.6.pdf) · [Archived v0.6](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.6) · [v0.5 PDF](parity-v0.5.pdf) · [Archived v0.5](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.5)
 
 ---
 
@@ -28,8 +44,8 @@ King-ty · Preprint v0.2.1 · 23 December 2026 · Not peer reviewed
 
 For unit-vector softmax retrieval with at least two positions, every minimizer of the sum of error odds ties queries to keys. Independent queries improve the least reliable row at sufficiently low temperature in the range d + 2 ≤ n < 2d. The first correction to the scaled worst-row odds is halved. The paper also studies the optimizer geometry at n = 2d − 1 and gives a high-temperature obstruction to a two-height description.
 
-This repository publishes the preprint, a one-page Chinese guide and three self-contained verification scripts. See [the verification instructions](checks/README.md). The [checksums](SHA256SUMS) identify the release files. Development history, full search data, manuscript source and Lean files are private.
+Materials for this earlier work include the preprint, a one-page Chinese guide and three self-contained verification scripts. See [the verification instructions](checks/README.md). The [checksums](SHA256SUMS) identify the release files. Development history, full search data, manuscript source and Lean files for the earlier preprint remain private.
 
 King-ty directed the investigation. OpenAI models assisted with the mathematical derivations, proof review, calculations and writing. Local Lean checks cover intermediate statements only. The preprint has not been peer reviewed.
 
-本仓库仅发布论文、中文导读和七点反例的最小验证集。论文讨论的是单位向量的几何优化。双高度族内的全温度比较与完整空间的低温结论适用范围不同。精确的全局切换点仍然未知。
+本篇早期预印本配有中文导读和七点反例的验证脚本。论文讨论的是单位向量的几何优化。双高度族内的全温度比较与完整空间的低温结论适用范围不同。七点问题的精确全局切换点仍然未知。

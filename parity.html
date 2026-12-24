@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parity and ordered transitions for exponential potentials on the sphere · King-ty</title>
-<meta name="description" content="Four spherical minimization problems for d + 2 points. Rigidity, ordered exits and a five-point theorem.">
-<meta name="citation_title" content="Parity and ordered transitions for exponential potentials on the sphere">
+<title>Two Exact Optimality Thresholds for Six Points on the Three-Sphere · King-ty</title>
+<meta name="description" content="When do two orthogonal triangles stop minimizing the average and the largest row of the exponential interaction matrix? Read the exact thresholds and verify both theorems in Lean.">
+<meta name="citation_title" content="Two Exact Optimality Thresholds for Six Points on the Three-Sphere">
 <meta name="citation_author" content="King-ty">
 <meta name="citation_publication_date" content="2026/12/24">
-<meta name="citation_pdf_url" content="https://king-ty.github.io/softmax-retrieval-paper/parity-v0.7.pdf">
+<meta name="citation_pdf_url" content="https://king-ty.github.io/softmax-retrieval-paper/parity-v0.8.pdf">
 <meta name="citation_language" content="en">
 <link rel="canonical" href="https://king-ty.github.io/softmax-retrieval-paper/parity.html">
-<link rel="alternate" type="application/pdf" href="parity-v0.7.pdf">
+<link rel="alternate" type="application/pdf" href="parity-v0.8.pdf">
 <style>
 :root{--ink:#122e40;--green:#006a61;--rust:#b24924;--dim:#536774;--hair:#ccdad7;--page:#fafbf8;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}
@@ -93,6 +93,50 @@ h1.zh{font:650 clamp(24px,3.38vw,50px)/1.31 system-ui,sans-serif;letter-spacing:
 .resources{margin:22px 0}.resources a{display:inline-block;margin-right:10px}
 figcaption{padding-top:14px;border-top:1px solid var(--hair)}
 @media(max-width:440px){#explain{min-height:292px}.band{gap:3px;font-size:12px}.band b{font-size:16px}.action{font-size:14px}.mark{font-size:14px;gap:6px}}
+
+/* The endpoint markers share a linear scale from 0 to 18. */
+#timeline{--cursor:27.77777778%;--x:11.860684743%;--y:83.835103318%}
+#timeline h2{font-size:clamp(23px,2.15vw,30px);margin:0}
+#timeline h2.zh{font-size:clamp(19px,1.75vw,23px)}
+#timeline .probe{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 7px}
+#timeline .switch button{font:600 16px/1.35 Georgia,serif;min-width:32px;padding:5px 9px}
+.chart{position:relative;padding:3px 0 0;margin:0 8px 0 1px}
+.chart-line{position:relative;height:10px;background:#d6e3dd;border-radius:10px;margin:9px 0 16px}
+.chart-line:before{content:'';position:absolute;width:var(--end);height:100%;background:var(--tone);border-radius:10px}
+.chart-line:after{content:'';position:absolute;left:var(--end);top:50%;transform:translate(-50%,-50%);width:13px;height:13px;background:var(--tone);border:2px solid #eef4f0;border-radius:50%}
+.cursor{position:absolute;left:var(--cursor);height:22px;top:-6px;width:2px;transform:translateX(-50%);background:var(--ink);z-index:1}
+#timeline .rowlabel{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline;color:var(--tone);font-size:14px;font-weight:600}
+#timeline .rowlabel b{font:normal 18px/1.4 Georgia,serif}
+.mean{--end:var(--x);--tone:var(--rust)}
+.worst{--end:var(--y);--tone:var(--green)}
+.axis{position:relative;margin:-9px 0 19px;height:19px;font:12px/1.3 var(--mono);color:var(--dim)}
+.axis span{position:absolute;left:var(--position);transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+#insight{margin:0 0 17px;min-height:4.65em;font-size:15px;line-height:1.55}
+#insight b{font-family:var(--mono);font-size:.95em}
+#insight p{line-height:inherit}
+#timeline figcaption{font-size:13px}
+.prose article p:last-child{margin:0}
+.limit{font-family:var(--mono);font-size:14px;letter-spacing:-.02em}
+.formula{line-height:1.9;color:var(--ink);font-family:Georgia,serif;font-size:17px;margin:16px 0}
+.resources{gap:12px 18px}
+#general{margin-top:15px;border-top:1px solid var(--hair);padding-top:16px}
+#general summary{font-size:16px}
+#general .bar{justify-content:flex-start;margin:15px 0}
+#explain{min-height:0}
+#explain .oddresult{margin:15px 0}
+#explain .subhead{margin:0 0 10px}
+#explain .note{margin:12px 0 0}
+article p,.prose p{color:var(--dim)}
+.prose strong{color:var(--ink)}
+.archive{font-size:14px;display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:8px}
+.archive a{color:var(--green)}
+.archive details{margin:0}
+.archive summary{margin-bottom:8px}
+.archive details a{display:block;margin-bottom:8px}
+@media(min-width:801px){.hero{gap:5%;grid-template-columns:1.22fr 1fr}.actions{gap:8px}.action{font-size:14px;gap:10px;padding:11px 13px}}
+@media(max-width:420px){.limit{font-size:12.4px}.chart{margin-top:8px}#timeline .rowlabel b{font-size:16px}#timeline .rowlabel{font-size:13px}.by{gap:6px;font-size:13px}.action{gap:6px}.action>span:last-child{font-size:15px}}
+@media(max-width:349px){.limit{font-size:11px}}
 </style>
 <script>
 function chooseLang(want){document.documentElement.lang=want?'zh-CN':'en'}
@@ -106,16 +150,103 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <button id="language" type="button"><span class="en">中文</span><span class="zh">English</span></button></header>
 <main><section class="hero">
 <div>
-<div class="tag"><span class="en">Companion preprint</span><span class="zh">第二篇预印本</span> v0.7</div>
-<h1 class="en">Parity and <em>ordered transitions</em> for exponential potentials on the sphere</h1>
-<h1 class="zh">球面指数势的奇偶性与<br><em>最优构型的切换顺序</em></h1>
+<div class="tag"><span class="en">Companion preprint</span><span class="zh">第二篇预印本</span> v0.8</div>
+<h1 class="en">Two Exact <em>Optimality Thresholds</em> for Six Points on the Three-Sphere</h1>
+<h1 class="zh">三维球面 S³ 上六点构型的<br><em>两个精确阈值</em></h1>
 <div class="by"><b>King-ty</b><i>·</i><time datetime="2026-12-24">2026.12.24</time><i>·</i><span class="en">Not peer reviewed</span><span class="zh">未经同行评审</span></div>
-<p class="summary en">Place d + 2 points on the unit sphere in dimension d ≥ 3. Four ways of evaluating them give strictly different optima for odd d. For even d, the same two regular simplices start out optimal, then lose optimality in a strict order as the system cools.</p>
-<p class="summary zh">在 d 维单位球面放置 d + 2 个点，d ≥ 3。奇数维时，四种标准给出的最优值始终严格分开。偶数维时，同一对正单形在高温下同时最优，随后随降温依次失去最优性。</p>
-<div class="actions"><a class="action primary" href="parity-v0.7.pdf"><span class="en">Read preprint</span><span class="zh">英文论文</span><span>PDF ↗</span></a><a class="action" href="parity-guide-zh-v0.7.pdf">中文导读 <span>PDF ↗</span></a></div>
+<p class="summary en">On the unit sphere in four dimensions, take two equilateral triangles centered at the origin in orthogonal planes. As the system cools, the triangles stop minimizing the average interaction long before they stop minimizing the largest row. We determine both thresholds and all configurations that tie at either one.</p>
+<p class="summary zh">在四维空间的单位球面上放置两个正三角形，中心都在原点，所在平面互相正交。随温度下降，双三角形先失去平均能量的最优性，过了很长一段区间，才失去最坏行的最优性。我们确定了这两个阈值，也找出了在各自端点与双三角形并列最优的全部构型。</p>
+<div class="actions">
+<a class="action primary" href="parity-v0.8.pdf"><span class="en">Read paper</span><span class="zh">英文论文</span><span>PDF <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="action" href="parity-guide-zh-v0.8.pdf" lang="zh-Hans">中文导读 <span>PDF <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="action" href="parity-lean-v0.8.zip" download><span class="en">Lean proofs</span><span class="zh">Lean 验证包</span><span>↓</span></a>
 </div>
-<figure>
-<div class="bar"><div class="bit en">Theorem 2</div><div class="bit zh">定理 2</div><div class="switch" role="group" aria-label="Parity"><button type="button" id="even" aria-pressed="true"><span class="en">Even</span><span class="zh">偶数点</span></button><button type="button" id="odd" aria-pressed="false"><span class="en">Odd</span><span class="zh">奇数点</span></button></div></div>
+</div>
+<figure id="timeline">
+<h2 class="en">When are the triangles optimal?</h2><h2 class="zh">双三角形何时最优？</h2>
+<div class="probe">
+<span class="bit"><span class="en">Inverse temperature</span><span class="zh">逆温度</span> β</span>
+<div class="switch" id="beta" role="group" aria-label="β">
+<button type="button" data-level="1" aria-pressed="false">1</button>
+<button type="button" data-level="γ" aria-pressed="false">γ</button>
+<button type="button" data-level="5" aria-pressed="true">5</button>
+<button type="button" data-level="τ" aria-pressed="false">τ</button>
+<button type="button" data-level="16" aria-pressed="false">16</button>
+</div></div>
+<div class="chart">
+<div class="mean">
+<div class="rowlabel"><span class="en">E · Average</span><span class="zh">E · 平均能量</span><b>γ ≈ 2.134923</b></div>
+<div class="chart-line"><span class="cursor"></span></div>
+</div>
+<div class="worst">
+<div class="rowlabel"><span class="en">T · Tied worst row</span><span class="zh">T · 共享最坏行</span><b>τ ≈ 15.090319</b></div>
+<div class="chart-line"><span class="cursor"></span></div>
+</div>
+<div class="axis" aria-hidden="true"><span style="--position:0">0</span><span style="--position:33.33333%">6</span><span style="--position:66.66667%">12</span><span style="--position:100%">18</span></div>
+</div>
+<div id="insight" aria-live="polite" aria-atomic="true">
+<div data-level="1" hidden>
+<p class="en"><b>β = 1</b> · The triangles are the unique optimal configuration for both objectives, up to an orthogonal transformation and relabeling.</p>
+<p class="zh"><b>β = 1</b> · 对两个目标，双三角形都是唯一最优构型。正交变换和点的重排视为同一种构型。</p>
+</div>
+<div data-level="γ" hidden>
+<p class="en"><b>β = γ</b> · An antipodal pair and a regular tetrahedron match the triangles in average energy. Only the triangles minimize the worst row.</p>
+<p class="zh"><b>β = γ</b> · 两个反极点加正四面体首次在平均能量上与双三角形打平。最坏行仍只有双三角形最优。</p>
+</div>
+<div data-level="5">
+<p class="en"><b>β = 5</b> · An antipodal pair and a regular tetrahedron beat the triangles on average. The triangles still uniquely minimize the worst row.</p>
+<p class="zh"><b>β = 5</b> · 两个反极点加正四面体的平均能量已低于双三角形。最坏行的唯一最优构型仍是双三角形。</p>
+</div>
+<div data-level="τ" hidden>
+<p class="en"><b>β = τ</b> · Three pairs of points at two heights tie the triangles for the smallest worst row. The triangles have already lost on average.</p>
+<p class="zh"><b>β = τ</b> · 两种高度的三组点对在最坏行上与双三角形并列最优。双三角形在平均能量上早已失优。</p>
+</div>
+<div data-level="16" hidden>
+<p class="en"><b>β = 16</b> · The triangles have lost under both criteria. The paper leaves the full set of minimizers at this temperature open.</p>
+<p class="zh"><b>β = 16</b> · 双三角形在两种标准下均已失优。此时全部最优构型的分类仍然开放。</p>
+</div></div>
+<figcaption class="en">The bars show the intervals 0 &lt; β ≤ γ and 0 &lt; β ≤ τ on the same scale. Choose an inverse temperature above to move the two markers.</figcaption>
+<figcaption class="zh">两条色带在同一刻度上标出最优区间 0 &lt; β ≤ γ 与 0 &lt; β ≤ τ。选择上方的逆温度 β，比较两项目标。</figcaption>
+</figure>
+</section>
+<section class="block">
+<div><div class="sub">01</div><h2 class="en">Two different ties</h2><h2 class="zh">两种不同的临界构型</h2></div>
+<div class="prose">
+<p class="en">For each point, sum exp(βu) over the other five points, where u is the inner product with each of them. This gives one row. For the triangles, all six rows have the same value, <span class="math">C(β) = 3 + 2 exp(−β/2)</span>.</p>
+<p class="zh">对每个点，把它与另外五点的内积 u 分别代入 exp(βu)，再求和，得到这一行的值。双三角形的六行相等，均为 <span class="math">C(β) = 3 + 2 exp(−β/2)</span>。</p>
+<article>
+<h3 class="en">Average energy · 0 &lt; β ≤ γ</h3><h3 class="zh">平均能量 · 0 &lt; β ≤ γ</h3>
+<p class="en">At γ, two antipodal points and a regular tetrahedron in their orthogonal complement also minimize the average. Their two pole rows are higher, offset by four lower rows. The triangles lose for every larger β. Here γ = −6 log z, where z is the unique positive root of z⁴ + 2z³ + 3z² − 2z − 1 = 0.</p>
+<p class="zh">在 γ 处，两个反极点与其正交补空间中的正四面体也达到最小平均能量。两个极点的行值偏高，由其余四个较低的行值抵消。β 再增大，双三角形就永久失优。这里 γ = −6 log z，z 为 z⁴ + 2z³ + 3z² − 2z − 1 = 0 的唯一正根。</p>
+<p class="limit">2.134923253724 &lt; γ &lt; 2.134923253725</p>
+</article>
+<article>
+<h3 class="en">Tied worst row · 0 &lt; β ≤ τ</h3><h3 class="zh">共享查询最坏行 · 0 &lt; β ≤ τ</h3>
+<p class="en">At τ a different challenger appears. The six points form three pairs, two of which share a midpoint. The threshold is the first positive β at which both row types in this family can simultaneously reach or fall below C(β). At first contact both equal C(τ). For every β &gt; τ some configuration has a strictly smaller largest row.</p>
+<p class="zh">在 τ 处出现了不同的竞争者。六点分成三对，其中两对的中点重合。τ 是这个配对族中两类行值能同时不超过 C(β) 的最小正逆温度。首次接触时两类行均等于 C(τ)。此后无论 β 多大，总有构型能使最大行严格更小。</p>
+<p class="limit">15.090318597249 &lt; τ &lt; 15.090318597250</p>
+<details><summary><span class="en">How are the three pairs arranged?</span><span class="zh">三组点对如何排列？</span></summary>
+<p class="en">Choose a vertical axis in four dimensions. At height s place two pairs on perpendicular diameters of the spherical slice. At height −t place the third pair along a diameter perpendicular to the other two. Each height parameter lies in [0, 1]. The four upper points and two lower points have row values A and B, respectively.</p>
+<p class="zh">在四维空间固定一个竖直方向。在高度 s 的球面截面上取两条垂直直径的端点，构成前两对。在高度 −t 的截面上取第三条直径的端点，其方向与上两条都垂直。s 和 t 均在 [0, 1] 内。上方四点的行值为 A，下方两点的行值为 B。</p>
+<div class="formula">A = exp(β(2s² − 1)) + 2 exp(βs²) + 2 exp(−βst)<br>B = exp(β(2t² − 1)) + 4 exp(−βst)</div>
+<p class="en">The smallest β &gt; 0 for which some s and t give max(A, B) ≤ C(β) is τ. At τ the two heights are unique. The global theorem proves that no other configuration can beat the triangles earlier.</p>
+<p class="zh">存在 s、t 使 max(A, B) ≤ C(β) 的最小正逆温度正是 τ。在 τ 处满足条件的高度参数唯一。全局定理还证明，其他任何构型都无法更早胜过双三角形。</p>
+</details>
+</article>
+<article>
+<p class="en">For each objective, the triangles are the unique minimizer before its threshold. Exactly two types minimize at that threshold, up to orthogonal transformations and relabeling. The paper leaves the full classification beyond each threshold open.</p>
+<p class="zh">忽略正交变换和点的重排，每个目标在各自阈值前都只有双三角形最优，在阈值处恰有两类最优构型。越过各自阈值后，全部最优解仍待分类。</p>
+</article>
+</div></section>
+<section class="block">
+<div><div class="sub">02</div><h2 class="en">Four objectives</h2><h2 class="zh">四个目标</h2></div>
+<div class="prose">
+<p class="en">The broader comparison concerns d + 2 unit vectors in dimension d ≥ 3. <strong>E</strong> minimizes average scaled error odds, even allowing independent queries and keys. All minimizers tie the two lists. <strong>F</strong> minimizes the worst row with independent queries. <strong>T</strong> requires each query to equal its own key. <strong>P</strong> minimizes the maximum potential over the entire sphere after subtracting the self-term exp(β).</p>
+<p class="zh">一般结果讨论 d 维空间中的 d + 2 个单位向量，d ≥ 3。<strong>E</strong> 最小化缩放错误赔率的平均值，即使允许独立查询，所有最优解仍满足查询与键相等。<strong>F</strong> 最小化独立查询下的最大行。<strong>T</strong> 同样优化最大行，但要求每个查询等于自己的目标键。<strong>P</strong> 最小化整个球面上的最大势，扣去自身项 exp(β)。</p>
+<p class="en">In odd dimensions the optimal values are strictly ordered. In even dimensions, two equally sized orthogonal regular simplices initially solve all four problems. Both the first exits and the last optimal parameters occur in the order E, F, T, P.</p>
+<p class="zh">奇数维下，四个最优值严格递增。偶数维下，两个等大的正交正单形在高温时同时最优。降温时，首次失优边界和最后一次最优的参数都按 E、F、T、P 的顺序严格递增。</p>
+<details id="general"><summary><span class="en">Compare even and odd dimensions</span><span class="zh">比较奇数维与偶数维</span></summary>
+<div class="bar"><div class="switch" role="group" aria-label="Parity"><button type="button" id="even" aria-pressed="true"><span class="en">Even</span><span class="zh">偶数维</span></button><button type="button" id="odd" aria-pressed="false"><span class="en">Odd</span><span class="zh">奇数维</span></button></div></div>
 <div id="explain" aria-live="polite">
 <div class="enum">
 <div class="en subhead">Just past each first exit</div><div class="zh subhead">刚越过各自首次失优边界时</div>
@@ -123,8 +254,8 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <div class="band active"><span class="en">Free</span><span class="zh">独立查询</span><b>E &lt; F &lt; T = P = C</b></div>
 <div class="band"><span class="en">Tied</span><span class="zh">共享查询</span><b>E &lt; F &lt; T &lt; P = C</b></div>
 <div class="band"><span class="en">Full sphere</span><span class="zh">球面极化</span><b>E &lt; F &lt; T &lt; P &lt; C</b></div>
-<figcaption class="en">C is the value of the balanced pair. Each row describes a short interval after that first exit. The widths and any later reentry remain open.</figcaption>
-<figcaption class="zh">C 为等大正交正单形对的值。每行只描述相应首个边界右侧的一个小区间。尚未确定区间宽度及后续是否重新最优。</figcaption>
+<p class="note en">C is the balanced pair’s value. Each line describes a short interval just beyond the corresponding first exit. In six points, the exact endpoints for F and P remain open.</p>
+<p class="note zh">C 是等大正交正单形对的值。每行描述刚过相应首次失优边界的一小段区间。六点问题中，F 和 P 的精确端点仍然未知。</p>
 </div>
 <div class="onum" hidden>
 <div class="subhead en">Every positive inverse temperature</div><div class="subhead zh">任意正逆温度</div>
@@ -133,29 +264,33 @@ chooseLang(pref?pref==='zh':navigator.language.startsWith('zh'));
 <p class="zh">三维五点在 β ≥ 2 时，共享最优构型是正方锥。在 β = 2 时，允许独立查询使最佳最低命中率提高超过 0.202 个百分点。</p>
 </div>
 </div>
-</figure>
-</section>
-<section class="block">
-<div><div class="sub">01</div><h2 class="en">Four objectives</h2><h2 class="zh">四个目标</h2></div>
-<div class="prose">
-<p class="en"><strong>E</strong> minimizes the average scaled error odds. <strong>F</strong> minimizes the largest row with independent queries and keys. <strong>T</strong> imposes equality of each query and its key. <strong>P</strong> minimizes the maximum potential anywhere on the sphere after subtracting the self-term exp(β).</p>
-<p class="zh"><strong>E</strong> 最小化各行缩放错误赔率的平均值。<strong>F</strong> 允许查询与键独立变化，保护最差的一行。<strong>T</strong> 同样优化最差行，但要求每个查询等于自己的目标键。<strong>P</strong> 最小化整个球面上的最大势，并扣去自身项 exp(β)。</p>
-<p class="en">For six points in four dimensions, take one equilateral triangle in each of two orthogonal planes. All four objectives equal 3 + 2 exp(−β/2) at the optimum for 0 &lt; β ≤ 0.6. The first three exits occur before β = 18. Neither bound claims the exact transition.</p>
-<p class="zh">以四维六点为例，在两个正交平面内各放一个以原点为中心的正三角形。当 0 &lt; β ≤ 0.6 时，四种标准的最优值都是 3 + 2 exp(−β/2)。前三个首次失优边界都小于 18。这两个数只给出范围。</p>
+</details>
 </div></section>
-<section class="block">
-<div><div class="sub">02</div><h2 class="en">Verification</h2><h2 class="zh">验证范围</h2></div>
+<section class="block" id="verification">
+<div><div class="sub">03</div><h2 class="en">Verification</h2><h2 class="zh">验证范围</h2></div>
 <div class="prose">
-<p class="en">Appendix B gives alternative proofs for independent queries and for both temperature bounds. Lean verifies Theorem 1 and the ordering statements of Theorem 2 in real coordinates. The checks include the odd chain, the common initial interval, boundedness, all three interior inclusions, both strict endpoint orders and coexistence on the tied and polarization boundaries.</p>
-<p class="en">The additional finiteness argument, the explicit low-temperature separation threshold and the five-point classification remain paper proofs. Lean sources remain private. The Python download checks four scalar bounds for five points using rational arithmetic.</p>
-<p class="zh">附录 B 新增独立查询局部增长、高温区间和低温有界性的替代证明。Lean 已验证实数坐标下的定理 1 与定理 2 的排序结论，覆盖奇数点严格比较、偶数点共同起始区间与有界性、三条内点包含、两组端点严格排序，以及共享和极化问题在正边界的最优解共存。</p>
-<p class="zh">最优集只有有限多个分支的推论、显式低温分离界和五点分类仍靠纸笔证明。Lean 源码保留在私有仓库。下载包用有理数复核五点算例的四个标量界。</p>
-<div class="resources"><a href="parity-checks-v0.7.zip" download><span class="en">Rational checks</span><span class="zh">有理数检查</span> ↓ ZIP</a><a href="parity.bib">BibTeX</a><a href="SHA256SUMS">SHA-256</a></div>
-<p class="note en">OpenAI models contributed to formulating results, derivations, internal checks, literature searches, drafting and code. This companion paper treats n = d + 2. The earlier preprint concerns a broader range of cardinalities and remains available.</p>
-<p class="note zh">OpenAI 模型参与命题构思、推导、内部检查、文献检索、写作和代码。本文研究 n = d + 2。早期预印本覆盖其他点数范围，保留原文供查阅。</p>
-<a href="parity-v0.6.pdf" class="en">Previous version · v0.6 PDF</a><a href="parity-v0.6.pdf" class="zh">上一版 · v0.6 PDF</a> · <a href="./" class="en">← Earlier preprint v0.2.1</a><a href="./?lang=zh" class="zh">← 早期预印本 v0.2.1</a>
+<p class="en"><strong>Six points.</strong> The Lean package covers both exact thresholds, the comparison at every positive β and the complete equality cases through each endpoint. The Python archive includes rational checks and data for the six-point certificates. Follow README.md in each archive to reproduce the checks.</p>
+<p class="zh"><strong>六点。</strong>公开 Lean 包包含两个精确阈值、对全部正逆温度与双三角形的比较，以及各自端点之前和端点处的全部取等构型。独立的 Python 包包括六点算术证书的有理数复核脚本和数据。请按各包根目录下的 README.md 复核。</p>
+<div class="resources"><a href="parity-lean-v0.8.zip" download><span class="en">Lean proofs</span><span class="zh">Lean 验证包</span> ↓ ZIP</a><a href="parity-checks-v0.8.zip" download><span class="en">Rational checks</span><span class="zh">有理数复核包</span> ↓ ZIP</a><a href="SHA256SUMS">SHA-256</a></div>
+<p class="en"><strong>Other results.</strong> The Lean package also includes TheoremOne.lean and TheoremTwo.lean for general rigidity and ordering. The finiteness argument, explicit low-temperature separation bound and five-point classification have paper proofs. The Python archive also checks four scalar bounds in the five-point example.</p>
+<p class="zh"><strong>其他结果。</strong>Lean 包也包含 TheoremOne.lean 与 TheoremTwo.lean，覆盖一般维数下的刚性与排序结论。最优参数集的分支有限性、显式低温分离界和五点分类仍见纸面证明。Python 包另可核对五点算例的四个标量界。</p>
+<p class="note en">OpenAI models contributed to theorem formulation, mathematical derivations, proof and literature searches, code, formal verification, internal checks and writing. The preprint has not been peer reviewed.</p>
+<p class="note zh">OpenAI 模型参与命题构思、数学推导、证明搜索、文献检索、代码、形式化、内部复核和写作。预印本未经同行评审。</p>
+</div></section>
+<section class="block" id="cite">
+<div><div class="sub">04</div><h2 class="en">Cite this version</h2><h2 class="zh">引用本版本</h2></div>
+<div>
+<div class="citation"><p>King-ty (2026). <i>Two Exact Optimality Thresholds for Six Points on the Three-Sphere.</i> Preprint v0.8.</p><a href="parity.bib" class="link" download>BibTeX&nbsp;↓</a></div>
+<div class="archive">
+<details><summary><span class="en">Previous versions</span><span class="zh">历史版本</span></summary>
+<a href="parity-v0.7.pdf">v0.7 PDF</a><a href="parity-guide-zh-v0.7.pdf">v0.7 中文导读</a><a href="parity-checks-v0.7.zip">v0.7 Python ZIP</a>
+<a href="parity-v0.6.pdf">v0.6 PDF</a><a href="parity-guide-zh-v0.6.pdf">v0.6 中文导读</a><a href="parity-checks-v0.6.zip">v0.6 Python ZIP</a>
+<a href="parity-v0.5.pdf">v0.5 PDF</a><a href="parity-guide-zh-v0.5.pdf">v0.5 中文导读</a><a href="parity-checks-v0.5.zip">v0.5 Python ZIP</a>
+</details>
+<a href="./?lang=en" class="en">← Earlier preprint v0.2.1</a><a href="./?lang=zh" class="zh">← 早期预印本 v0.2.1</a>
+</div>
 </div></section></main>
-<footer><span>King-ty &nbsp; / &nbsp; 24 Dec 2026</span><a href="https://github.com/King-ty/softmax-retrieval-paper"><span class="en">Publication files</span><span class="zh">公开材料</span> · GitHub ↗︎</a></footer>
+<footer><span>King-ty &nbsp; / &nbsp; 24 Dec 2026</span><a href="https://github.com/King-ty/softmax-retrieval-paper"><span class="en">Publication files</span><span class="zh">公开材料</span> · GitHub <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="vertical-align:-.05em"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></footer>
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -167,6 +302,14 @@ $('language').onclick = () => {
   history.replaceState(null,'',url);
 };
 
+const probes=document.querySelectorAll('#beta button');
+const positions={'1':1,'γ':2.1349232537245,'5':5,'τ':15.0903185972495,'16':16};
+function setLevel(level){
+  for(const button of probes) button.setAttribute('aria-pressed',String(button.dataset.level===level));
+  for(const panel of document.querySelectorAll('#insight [data-level]')) panel.hidden=panel.dataset.level!==level;
+  $('timeline').style.setProperty('--cursor', 100*positions[level]/18+'%');
+}
+for(const button of probes) button.onclick=()=>setLevel(button.dataset.level);
 function setParity(even){
   $('even').setAttribute('aria-pressed', String(even));
   $('odd').setAttribute('aria-pressed', String(!even));
