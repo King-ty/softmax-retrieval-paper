@@ -10,9 +10,13 @@ At every positive inverse temperature, six points minimizing Gaussian energy on 
 
 [Theorem R, page 4](https://king-ty.github.io/softmax-retrieval-paper/six-transitions-v0.11.pdf#page=4) identifies the unique orbit, apart from the winner, that attains the sharp bound near each transition. On three sides this is the competing branch. Just below the second transition, shifting both heights gives a strictly smaller coefficient. The theorem gives the four one-sided quadratic terms and the limiting loss from testing only the competing branch.
 
-The verification package contains the proof sources, arithmetic checks, reproduction commands and kernel replay records. The Lean theorem `four_sides` derives the quadratic error bounds from the six-point estimates and includes the four limits and sharp bounds. [Section 11](https://king-ty.github.io/softmax-retrieval-paper/six-transitions-v0.11.pdf#page=27) explains the scope of the checks. The comparison with Xie v26 uses its registered abstract. The paper discloses the role of OpenAI models in drafting and verification.
+The verification package contains the proof sources, arithmetic checks, reproduction commands and kernel replay records. The Lean theorem `four_sides` derives the quadratic error bounds from the six-point estimates and includes the four limits and sharp bounds. [Section 11](https://king-ty.github.io/softmax-retrieval-paper/six-transitions-v0.11.pdf#page=27) explains the scope of the checks. The paper discloses the role of OpenAI models in drafting and verification.
 
 **中文摘要。** 本文给出任意正逆温度下的全部最优构型和两处相变的共存分类。v0.11 证明了最优单轨稳定性系数在两处相变附近的双侧二次误差界，并算出四个单侧二次项。除最优构型自身外，三侧由竞争分支取等。第二处相变左侧附近，须同时调整两个高度才达到最优系数。[定理 R](https://king-ty.github.io/softmax-retrieval-paper/six-transitions-v0.11.pdf#page=4) 给出取等构型与定量损失。复验包说明如何用有理数复算常数、重放 Lean 证明，并用 Nanoda 独立检查导出的证明。
+
+**Full-text comparison · 29 December 2026** · [Xie v26 and six-point Gaussian energy](https://king-ty.github.io/softmax-retrieval-paper/xie-v26/) · [中文对照](https://king-ty.github.io/softmax-retrieval-paper/xie-v26/zh.html) · [Arithmetic check](xie-v26/check.py)
+
+The note follows up on the abstract cited in §1.3. It compares the two limiting regimes, the global distance bound for fixed Riesz energies and the local Hessian test at both Gaussian transitions. The v0.11 paper and verification files are unchanged.
 
 Earlier versions with their original sources and checks · [v0.10](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.10) · [v0.9](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.9)
 

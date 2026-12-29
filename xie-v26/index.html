@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six points on the sphere and Xie’s energy bounds · King-ty</title>
+<meta name="description" content="A full-text comparison of Xie v26 and the six-point Gaussian preprint v0.11, with a check of the local Hessian at both transitions.">
+<link rel="alternate" hreflang="en" href="https://king-ty.github.io/softmax-retrieval-paper/xie-v26/">
+<link rel="alternate" hreflang="zh-CN" href="https://king-ty.github.io/softmax-retrieval-paper/xie-v26/zh.html">
+<link rel="canonical" href="https://king-ty.github.io/softmax-retrieval-paper/xie-v26/">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<header><a href="../?lang=en">← Preprints · King-ty</a>
+<a href="zh.html" hreflang="zh-CN" lang="zh-CN">中文</a></header>
+<main>
+<div class="heading">Reading note · 29 December 2026 · King-ty</div>
+<h1>Six points on the sphere<br>and Xie’s energy bounds</h1>
+<p class="lead">Wei Xie’s v26 establishes the large-parameter Gaussian optimizer and a global stability bound for fixed Riesz energies. Its cross-entropy theorem also yields the small-parameter Gaussian optimizer. How far do these results go toward the two transitions on the three-sphere?</p>
+<p class="context">This supplement answers the question left open in <a href="../six-transitions-v0.11.pdf#page=6">§1.3 of v0.11</a>, which cited the registered abstract. The references below use the <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=1">full text of v26</a>. The original preprint and proof packages are unchanged.</p>
+<nav aria-label="Contents"><a href="#gaussian">Gaussian energy</a><a href="#stability">Stability</a><a href="#local">Local test</a><a href="#sources">Sources &amp; checks</a></nav>
+<section id="gaussian">
+<h2><span>01</span>What the two limiting regimes tell us</h2>
+<p>For six unit vectors in four dimensions, let <i>u</i><sub>ij</sub> be their inner products. The energy <i>D</i><sub>b</sub> sums exp(<i>b u</i><sub>ij</sub>) over the 15 unordered pairs. In <a href="../six-transitions-v0.11.pdf#page=2">Theorem 1</a> the minimizing orbit changes from two orthogonal equilateral triangles (A) to two poles and a regular tetrahedron (B) at γ ≈ 2.134923, then to three moving pairs (C*) at α ≈ 9.843658. Only the adjacent types coexist at each transition.</p>
+<h3>Large positive b</h3>
+<p>In <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=62">Xie, (9.1) and Theorem 9.1, p. 62</a>, take <i>d</i> = 4, <i>k</i> = 2, <i>p</i> = <i>b</i> and ψ(<i>u</i>) = <i>u</i>. Then <i>F</i><sub>p</sub> equals <i>D</i><sub>b</sub>. The theorem gives uniqueness up to congruence and relabeling for all sufficiently large <i>b</i>. Its two residual vectors have inner product −<i>z</i>, and their inner products with the other four points are −<i>x</i>. In the notation of <a href="../six-transitions-v0.11.pdf#page=2">v0.11</a> this gives</p>
+<p class="equation">C(<i>s</i>, <i>t</i>) with <span class="nowrap"><i>t</i>² = (1 − <i>z</i>)/2</span> and <span class="nowrap"><i>st</i> = <i>x</i>.</span></p>
+<p>With <i>M</i> = 4 and <i>m</i> = 2, Xie’s minimum is 4 + (8 + <i>o</i>(1))(log <i>b</i>)²/<i>b</i>. Dividing by three gives the expansion of <i>V</i> in <a href="../six-transitions-v0.11.pdf#page=3">Theorem 2</a>. Xie also cites Eriksson’s earlier large-parameter result on p. 62.</p>
+<h3>Small positive b</h3>
+<p><a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=69">Xie, Theorem 9.6, pp. 69–71</a> gives A for cross-entropy, even allowing separate feature and classifier lists. On tied lists, concavity of the logarithm bounds that objective by</p>
+<p class="equation">𝒞<sub>b</sub>(X, X) ≤ 3e<sup>b</sup> log(1 + e<sup>−b</sup> <i>D</i><sub>b</sub>(X)/3).</p>
+<p>A has equal row sums, so equality holds. Strict increase of the right side in <i>D</i><sub>b</sub> transfers uniqueness to the pair energy. At γ the pair energies tie, but the two distinct row sums of B differ by (1 − <i>x</i>)²(2 + <i>x</i>) for <i>x</i> = e<sup>−b/3</sup>. Strict concavity then favors B for cross-entropy, even just below γ by continuity. See <a href="../six-transitions-v0.11.pdf#page=26">v0.11, p. 26</a>.</p>
+<p><a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=66">Theorem 9.4</a> studies independent lists for cross-entropy. <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=68">Theorem 9.5</a> treats exact decoding error in Gaussian noise at high signal-to-noise ratio. These objectives differ from the exponential pair sum at finite parameters.</p>
+</section>
+<section id="stability">
+<h2><span>02</span>Which distance does the bound control?</h2>
+<p>For the sum of inverse squared chordal distances, <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=2">Xie, Theorem 2.1, p. 2</a> gives A and B as the full minimizing set up to symmetry, both with energy 13/2. <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=38">Corollary 6.3, p. 38</a> gives a global lower bound on the energy gap by a positive constant times squared Frobenius distance to the entire minimizing set. It also covers each fixed Riesz parameter in <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=4">Theorem 3.1</a>, including the logarithmic limit.</p>
+<p>This implies a corresponding Gram bound for those same energies. For aligned unit columns, put δ<sub>i</sub> = ‖<i>x</i><sub>i</sub> − <i>y</i><sub>i</sub>‖. Each inner product changes by at most δ<sub>i</sub> + δ<sub>j</sub>. Summing the squares over all 15 pairs gives at most 10 Σ<sub>i</sub> δ<sub>i</sub>². A Frobenius lower-bound constant <i>c</i> therefore yields <i>c</i>/10 for the squared Gram distance to that set.</p>
+<p><a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=28">Theorem 4.11, p. 28</a> gives a separate projection bound for −2 &lt; <i>s</i> &lt; 2. For either A or B, the projection onto the two block indicators has entrywise square supported in the same subspace. Its defect and the centroid term vanish, while the squared Gram distance between A and B is 7/6. This observation concerns the projection estimate alone.</p>
+<p><a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=38">Theorem 6.4</a> selects B for Riesz exponents just above 2. For a quadratic potential <i>au</i>² + <i>bu</i> + <i>c</i> with <i>a</i>, <i>b</i> positive, <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=11">Theorem 4.8</a> selects A for six points. The transition in <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=30">Theorem 4.12</a> concerns an odd number of points.</p>
+</section>
+<section id="local">
+<h2><span>03</span>A local minimum can lose globally</h2>
+<p>The following calculation specializes <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=36">Xie, Proposition 6.2, pp. 36–37</a> to the Gaussian potential. It illustrates the distinction at both transitions. Put <i>q</i> = e<sup>−b/2</sup>, <i>r</i> = e<sup>−b/3</sup> and <i>v</i> = e<sup>−b</sup>. Divide each block matrix by <i>b</i>. For <i>f</i>(<i>u</i>) = exp(<i>bu</i>), the entries use <i>f</i>′(<i>u</i>)/<i>b</i> = exp(<i>bu</i>) and <i>f</i>″(<i>u</i>)/<i>b</i> = <i>b</i> exp(<i>bu</i>). The two-by-two matrices have off-diagonal entries 1. Positive definiteness follows when their positive diagonal entries have product greater than 1.</p>
+<table>
+<thead><tr><th scope="col">Orbit &amp; range</th><th scope="col">Two diagonal entries</th><th scope="col">Product</th></tr></thead>
+<tbody>
+<tr><th scope="row">A · [2, 5/2]</th><td><i>q</i>(1 + 3<i>b</i>/2), <i>q</i> + <i>b</i>/2</td><td>&gt; 5/4</td></tr>
+<tr><th scope="row">B · [2, 5/2]</th><td><i>v</i> + 2<i>b</i>/3, <i>r</i>(1 + 2<i>b</i>/3)</td><td>&gt; 28/27</td></tr>
+<tr><th scope="row">B · [9, 10]</th><td><i>v</i> + 2<i>b</i>/3, <i>r</i>(1 + 2<i>b</i>/3)</td><td>&gt; 42/41</td></tr>
+</tbody>
+</table>
+<p>For A the two target triangles give the same matrix. For B the table gives the tetrahedron block. The pole block is the positive scalar <i>r</i> + <i>b</i>/2. In the first interval, <i>q</i> &gt; 1/4 and <i>r</i> &gt; 1/3. In the second, <i>r</i> &gt; 1/41. These bounds follow from e &lt; 3, 3⁵ &lt; 4⁴ and 3¹⁰ &lt; 41³. Substitution gives the strict product bounds in the table.</p>
+<p>Thus A and B are strict local minima modulo rotations throughout the first window. B remains a strict local minimum throughout the second, including at <i>b</i> = 10 where C* wins globally.</p>
+<p><a href="../six-transitions-v0.11.pdf#page=3">Theorem S</a> of v0.11 compares all configurations with three branches at their own energies. For the sharp bound relative to one chosen winner, <a href="../six-transitions-v0.11.pdf#page=4">Theorem R</a> gives four one-sided quadratic terms. Just below α the extremal competitor shifts both heights. This review of v26 found no statement of the two finite Gaussian thresholds with their full coexistence classification, or of these four terms. This comparison makes no priority claim.</p>
+</section>
+<section id="sources">
+<h2><span>04</span>Sources and reproducibility</h2>
+<p>Wei Xie, <a href="https://doi.org/10.5281/zenodo.25663518"><cite>Riesz energy of d+k points on the unit sphere in d dimensions</cite></a>, Zenodo v26, 2026-12-26.
+<a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf">Fixed PDF</a> · <a href="https://zenodo.org/api/records/25663518">Record JSON</a> · 71 pages · 917,975 bytes.</p>
+<code class="fingerprint">SHA-256 &nbsp;3730f4cbaaeb67ef123d270f1e1d01b7f17d639da94a22c51c244d64ad90ab69</code>
+<p>King-ty, <a href="../six-transitions-v0.11.pdf"><cite>Two Phase Transitions — Gaussian Energy of Six Points on the Three-Sphere</cite></a>, <a href="https://github.com/King-ty/softmax-retrieval-paper/tree/v0.11">v0.11</a>, 2026-12-28.</p>
+<p>Save the <a href="check.py" download>arithmetic check</a> and run <code>python3 -BS check.py</code> with Python 3.10 or later. Append the downloaded PDF and record JSON paths, in that order, to check the edition too.</p>
+<p class="context">These checks cover the file identity and elementary calculations. This note was prepared with assistance from OpenAI models. It is outside the Lean proof package and has not been peer reviewed.</p>
+</section>
+</main>
+<footer><a href="../six-transitions-v0.11.pdf#page=6">Return to §1.3</a>
+<a href="../SHA256SUMS">Site checksums</a></footer>
+</body>
+</html>

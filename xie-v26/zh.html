@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六点高斯能量与 Xie 的稳定性结果 · King-ty</title>
+<meta name="description" content="根据 Xie v26 全文核对六点高斯能量预印本 v0.11，比较已有的稳定性结果，并复算相变附近的局部判据。">
+<link rel="alternate" hreflang="en" href="https://king-ty.github.io/softmax-retrieval-paper/xie-v26/">
+<link rel="alternate" hreflang="zh-CN" href="https://king-ty.github.io/softmax-retrieval-paper/xie-v26/zh.html">
+<link rel="canonical" href="https://king-ty.github.io/softmax-retrieval-paper/xie-v26/zh.html">
+<link rel="stylesheet" href="note.css">
+</head>
+<body>
+<header><a href="../?lang=zh">← 预印本 · King-ty</a>
+<a href="index.html" hreflang="en" lang="en">English</a></header>
+<main>
+<div class="heading">文献对照 · 2026 年 12 月 29 日 · King-ty</div>
+<h1>六点高斯能量与 Xie 的稳定性结果</h1>
+<p class="lead">Xie 的 v26 给出了大参数下的高斯能量最优构型，也证明了固定 Riesz 势下的全局稳定性。小参数下的最优构型还可从其交叉熵定理推出。这些结论对三维球面上的两处相变说明了什么？</p>
+<p class="context"><a href="../six-transitions-v0.11.pdf#page=6">v0.11 第 1.3 节</a>曾注明对 v26 的判断限于登记摘要。本页根据 <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=1">v26 固定版全文</a>补充核对。原论文与复验包保持不变。</p>
+<nav aria-label="目录"><a href="#gaussian">高斯能量</a><a href="#stability">稳定性</a><a href="#local">局部判据</a><a href="#sources">来源与复算</a></nav>
+<section id="gaussian">
+<h2><span>01</span>两个极限分别说明了什么</h2>
+<p>在四维空间取六个单位向量，用 <i>u</i><sub>ij</sub> 表示内积。高斯能量 <i>D</i><sub>b</sub> 将 15 对点的 exp(<i>b u</i><sub>ij</sub>) 相加。按 <a href="../six-transitions-v0.11.pdf#page=2">v0.11 定理 1</a>，在 γ ≈ 2.134923 处，最优构型从两个正交的正三角形（A）变为两极加正四面体（B）。在 α ≈ 9.843658 处，又变为三组随参数移动的点对（C*）。每个相变点只有相邻两类共存。</p>
+<h3>充分大的正参数</h3>
+<p>在 <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=62">Xie 第 62 页式 (9.1) 和定理 9.1</a> 中取 <i>d</i> = 4、<i>k</i> = 2、<i>p</i> = <i>b</i>、ψ(<i>u</i>) = <i>u</i>，即得 <i>F</i><sub>p</sub> = <i>D</i><sub>b</sub>。定理给出充分大的 <i>b</i> 下最优构型的唯一性，允许正交变换和重排。Xie 构型中剩余两个向量的内积是 −<i>z</i>，它们与另四个向量的内积是 −<i>x</i>。换成 <a href="../six-transitions-v0.11.pdf#page=2">v0.11 的记号</a>，得到</p>
+<p class="equation">C(<i>s</i>, <i>t</i>)，其中 <span class="nowrap"><i>t</i>² = (1 − <i>z</i>)/2</span>，<span class="nowrap"><i>st</i> = <i>x</i>。</span></p>
+<p>此时 <i>M</i> = 4、<i>m</i> = 2，Xie 的最小值展开为 4 + (8 + <i>o</i>(1))(log <i>b</i>)²/<i>b</i>。除以 3 即得<a href="../six-transitions-v0.11.pdf#page=3">定理 2</a> 中 <i>V</i> 的展开。Xie 在同页也引用了 Eriksson 较早的大参数结论。</p>
+<h3>充分小的正参数</h3>
+<p><a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=69">Xie 第 69–71 页定理 9.6</a> 证明，即使允许特征与分类器分别选取，交叉熵也由 A 唯一最小化。两列取同一构型时，利用对数的凹性得到</p>
+<p class="equation">𝒞<sub>b</sub>(X, X) ≤ 3e<sup>b</sup> log(1 + e<sup>−b</sup> <i>D</i><sub>b</sub>(X)/3)。</p>
+<p>A 的各行和相等，上式取等。右端随 <i>D</i><sub>b</sub> 严格递增，故 A 也唯一最小化高斯能量。到了 γ，A、B 的高斯能量相同，但 B 的两种行和相差 (1 − <i>x</i>)²(2 + <i>x</i>)，其中 <i>x</i> = e<sup>−b/3</sup>。严格凹性使 B 的交叉熵更小。由连续性，这种严格差距在 γ 左侧足够近处就已出现。详见 <a href="../six-transitions-v0.11.pdf#page=26">v0.11 第 26 页</a>。</p>
+<p><a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=66">定理 9.4</a> 研究两列自由选取的交叉熵，<a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=68">定理 9.5</a> 研究高信噪比下高斯噪声中的精确译码错误率。在有限参数下，这两个目标都与指数配对能量有区别。</p>
+</section>
+<section id="stability">
+<h2><span>02</span>稳定性下界控制哪一种距离</h2>
+<p>对弦长平方倒数的无序和，<a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=2">Xie 第 2 页定理 2.1</a> 给出的全部最优构型恰为 A 和 B 两类，能量均为 13/2。<a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=38">第 38 页推论 6.3</a> 给出全局下界，能量差至少是到整个最优集合的 Frobenius 距离平方乘以一个正常数。这个推论也覆盖<a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=4">定理 3.1</a> 所列范围内的每个固定 Riesz 参数，包括对数极限。</p>
+<p>对同一势能，该结论可转为 Gram 距离界。将两个构型对齐后，记 δ<sub>i</sub> = ‖<i>x</i><sub>i</sub> − <i>y</i><sub>i</sub>‖。每个内积的变化量至多为 δ<sub>i</sub> + δ<sub>j</sub>，因此 15 对内积变化的平方和至多为 10 Σ<sub>i</sub> δ<sub>i</sub>²。原有 Frobenius 下界常数 <i>c</i> 就给出到该集合的 Gram 距离平方下界常数 <i>c</i>/10。</p>
+<p><a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=28">第 28 页定理 4.11</a> 在 −2 &lt; <i>s</i> &lt; 2 时另给出核投影估计。对 A 和 B，取到两个块的指示向量所张空间的正交投影，其逐项平方的像仍在该空间内。两构型的投影缺陷和质心项都为零，但两轨道的 Gram 距离平方为 7/6。这个例子只说明投影估计本身的局限。</p>
+<p><a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=38">定理 6.4</a> 在 Riesz 指数略大于 2 时选出 B。对 <i>a</i>、<i>b</i> 均为正数的二次势 <i>au</i>² + <i>bu</i> + <i>c</i>，<a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=11">定理 4.8</a> 在六点情形选出 A。<a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=30">定理 4.12</a> 中的转变针对奇数个点。</p>
+</section>
+<section id="local">
+<h2><span>03</span>局部极小值怎样失去全局最优性</h2>
+<p>以下是本次对照把高斯势代入 <a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf#page=36">Xie 第 36–37 页命题 6.2</a> 所作的计算。记 <i>q</i> = e<sup>−b/2</sup>、<i>r</i> = e<sup>−b/3</sup>、<i>v</i> = e<sup>−b</sup>。把每个分块矩阵除以 <i>b</i>。对 <i>f</i>(<i>u</i>) = exp(<i>bu</i>)，代入 <i>f</i>′(<i>u</i>)/<i>b</i> = exp(<i>bu</i>) 和 <i>f</i>″(<i>u</i>)/<i>b</i> = <i>b</i> exp(<i>bu</i>)，二阶矩阵的两个非对角元均为 1。两个对角元都为正，乘积大于 1 即可判定正定。</p>
+<table>
+<thead><tr><th scope="col">轨道与区间</th><th scope="col">两个对角元</th><th scope="col">乘积</th></tr></thead>
+<tbody>
+<tr><th scope="row">A · [2, 5/2]</th><td><i>q</i>(1 + 3<i>b</i>/2), <i>q</i> + <i>b</i>/2</td><td>&gt; 5/4</td></tr>
+<tr><th scope="row">B · [2, 5/2]</th><td><i>v</i> + 2<i>b</i>/3, <i>r</i>(1 + 2<i>b</i>/3)</td><td>&gt; 28/27</td></tr>
+<tr><th scope="row">B · [9, 10]</th><td><i>v</i> + 2<i>b</i>/3, <i>r</i>(1 + 2<i>b</i>/3)</td><td>&gt; 42/41</td></tr>
+</tbody>
+</table>
+<p>A 的两个目标三角形给出同一个矩阵。对 B，表中列出四面体的矩阵，极点对对应的分块为正标量 <i>r</i> + <i>b</i>/2。第一区间有 <i>q</i> &gt; 1/4、<i>r</i> &gt; 1/3。第二区间有 <i>r</i> &gt; 1/41。用 e &lt; 3、3⁵ &lt; 4⁴ 和 3¹⁰ &lt; 41³ 即可验证，代入便得到表中乘积的严格下界。</p>
+<p>因此，扣除旋转自由度，A 和 B 在第一区间内始终是严格局部极小值。B 在第二区间也保持严格局部极小性。特别是 <i>b</i> = 10 时，B 仍是严格局部极小值，全局最优者已经是 C*。</p>
+<p>v0.11 的<a href="../six-transitions-v0.11.pdf#page=3">定理 S</a> 用三条分支各自的能量对所有构型给出下界。选定一个获胜轨道后，<a href="../six-transitions-v0.11.pdf#page=4">定理 R</a> 给出其最优稳定性系数的四个单侧二次项。在 α 左侧足够近处，取等的竞争构型有两个高度同时发生偏移。在此次核对的 v26 中，未找到这两处有限高斯参数相变及其完整共存分类，也未找到这四个二次项的陈述。本对照不作优先权判断。</p>
+</section>
+<section id="sources">
+<h2><span>04</span>来源与复算</h2>
+<p>Wei Xie, <a href="https://doi.org/10.5281/zenodo.25663518"><cite>Riesz energy of d+k points on the unit sphere in d dimensions</cite></a>, Zenodo v26, 2026-12-26.
+<a href="https://zenodo.org/records/25663518/files/362_Riesz_Energy_v026_20261227.pdf">固定版 PDF</a> · <a href="https://zenodo.org/api/records/25663518">登记记录 JSON</a> · 71 页 · 917,975 字节.</p>
+<code class="fingerprint">SHA-256 &nbsp;3730f4cbaaeb67ef123d270f1e1d01b7f17d639da94a22c51c244d64ad90ab69</code>
+<p>King-ty, <a href="../six-transitions-v0.11.pdf"><cite>Two Phase Transitions — Gaussian Energy of Six Points on the Three-Sphere</cite></a>, <a href="https://github.com/King-ty/softmax-retrieval-paper/tree/v0.11">v0.11</a>, 2026-12-28.</p>
+<p>保存 <a href="check.py" download>算术检查脚本</a>，用 <code>python3 -BS check.py</code>（Python 3.10 及以上）复算。命令后依次附上固定版 PDF 和登记 JSON 的本地路径，可同时核对版本。</p>
+<p class="context">脚本核对文件身份和基础计算。本页由 OpenAI 模型协助撰写，其中的推导未纳入 Lean 证明包，未经同行评审。</p>
+</section>
+</main>
+<footer><a href="../six-transitions-v0.11.pdf#page=6">返回第 1.3 节</a>
+<a href="../SHA256SUMS">公开文件校验值</a></footer>
+</body>
+</html>
