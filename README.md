@@ -4,15 +4,17 @@ Preprints by King-ty. These manuscripts have not been peer reviewed. [Release ch
 
 ## Two Phase Transitions — Gaussian Energy of Six Points on the Three-Sphere
 
-**v0.10 · 28 December 2026** · [English preprint](six-transitions-v0.10.pdf) · [TeX source and review guide](six-transitions-v0.10-source.zip) · [Verification package](six-transitions-v0.10-verification.zip) · [BibTeX](six-transitions.bib)
+**v0.11 · 28 December 2026** · [English preprint](six-transitions-v0.11.pdf) · [TeX source and review guide](six-transitions-v0.11-source.zip) · [Verification package](six-transitions-v0.11-verification.zip) · [BibTeX](six-transitions.bib)
 
 At every positive inverse temperature, six points minimizing Gaussian energy on the three-sphere have one of three geometries. Two orthogonal triangles give way to two poles and a regular tetrahedron near 2.134923, then to three moving pairs near 9.843658. Exactly the adjacent types coexist at each transition. Theorem S controls the distance of near-minimizers from these branches and gives the rate at which the best single-orbit bound vanishes at each transition.
 
-Version 0.10 bounds the error in the linear approximation to the single-orbit coefficient by a constant times the squared distance in parameter from either transition. Appendix B proves the local regularity, and the companion adds a Lean proof of the final scalar inequality. [Earlier version v0.9](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.9)
+[Theorem R, page 4](https://king-ty.github.io/softmax-retrieval-paper/six-transitions-v0.11.pdf#page=4) identifies the unique orbit, apart from the winner, that attains the sharp bound near each transition. On three sides this is the competing branch. Just below the second transition, shifting both heights gives a strictly smaller coefficient. The theorem gives the four one-sided quadratic terms and the limiting loss from testing only the competing branch.
 
-The verification package contains the proof sources, arithmetic certificates, reproduction commands and kernel replay records. Section 1.3 compares the phase diagram with prior results. References to Xie v26 concern its registered abstract. The paper discloses the role of OpenAI models in drafting and verification.
+The verification package contains the proof sources, arithmetic checks, reproduction commands and kernel replay records. The Lean theorem `four_sides` derives the quadratic error bounds from the six-point estimates and includes the four limits and sharp bounds. [Section 11](https://king-ty.github.io/softmax-retrieval-paper/six-transitions-v0.11.pdf#page=27) explains the scope of the checks. The comparison with Xie v26 uses its registered abstract. The paper discloses the role of OpenAI models in drafting and verification.
 
-**中文摘要。** 本稿给出同一高斯能量在全部正逆温度上的相图，包含两处相变的全部共存构型，以及近极小构型的 Gram 距离估计。v0.10 在附录 B 证明，两处相变附近的单轨稳定性系数都具有二次余项。复验包内的 README.md 给出有理数复算与 Lean 重放命令。
+**中文摘要。** 本文给出任意正逆温度下的全部最优构型和两处相变的共存分类。v0.11 证明了最优单轨稳定性系数在两处相变附近的双侧二次误差界，并算出四个单侧二次项。除最优构型自身外，三侧由竞争分支取等。第二处相变左侧附近，须同时调整两个高度才达到最优系数。[定理 R](https://king-ty.github.io/softmax-retrieval-paper/six-transitions-v0.11.pdf#page=4) 给出取等构型与定量损失。复验包说明如何用有理数复算常数、重放 Lean 证明，并用 Nanoda 独立检查导出的证明。
+
+Earlier versions with their original sources and checks · [v0.10](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.10) · [v0.9](https://github.com/King-ty/softmax-retrieval-paper/tree/v0.9)
 
 ## Two Exact Optimality Thresholds for Six Points on the Three-Sphere
 
